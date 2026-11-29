@@ -560,9 +560,9 @@ XPath 语法非法 → 抛错，错误信息里带 XPath 原文 (最后这一条
 
 21. `--risk 3` `--level 5` `--batch `
 
-`--risk x`
+(1) `--risk x`
 
---risk：控制启用多大风险的测试
+--risk: 控制启用多大风险的测试
 
 risk	含义
 
@@ -572,9 +572,9 @@ risk	含义
 
 3	加入 OR 型测试（' OR '1'='1 这类），如果注入点位于 UPDATE/DELETE 的 WHERE 子句中，就可能修改整表数据
 
-`--level x`
+(2) `--level x`
 
-sqlmap 把请求拆成多个候选注入点，--level 决定这些候选注入点的范围（等级越高，覆盖越多）：
+sqlmap 把请求拆成多个候选注入点，--level 决定这些候选注入点的范围（等级越高，覆盖越多）: 
 
 level	新增的测试位置
 
@@ -586,7 +586,18 @@ level	新增的测试位置
 
 5	+ Host，并启用 payload 库中 level 2~5 的测试条目和更多 boundary（闭合方式）
 
-`--batch `
+(3) `--batch `
 
 --batch 只是“全部用默认答案、不交互”。
 
+(4) 一些其他字段补充
+
+`python sqlmap.py -r C:\Users\admin\Desktop\1.txt --level 3 --technique=E --dbms=MySQL --batch -v 3`
+
+`--technique=E`: 只跑报错注入，速度快且不触发危险测试；
+
+`--dbms=MySQL`: 只发送 MySQL 的 payload，减少无效请求（不确定后端数据库时不要加）；
+
+`-v` 3: 打印实际发出的 payload 和响应，用来确认页面是否真的回显了数据库报错；
+
+如果之前用低 level 跑过，再加上 --flush-session，避免旧会话缓存干扰重新测试。
