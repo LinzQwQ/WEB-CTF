@@ -411,7 +411,26 @@ B. 分段全拿
 
 ### ^HTTP头Uagent字段 报错注入
 
+常规前端测试无回显
+
+根据登录成功`Your User Agent is: *****`
+
+猜测可能存在请求头user agent字段注入
+
+使用BurpSuite抓取请求头内容
+
+发送到repeater更改user agent为`'`存在报错回显,
+
+复制保存在一个txt文件中、使用sqlmap进行自动注入
+
 ### ^HTTP头Referer字段 报错注入
+
+
+
+
+
+
+
 
 ## SQL数据库的补充知识
 ### (一) 基础字符部分
